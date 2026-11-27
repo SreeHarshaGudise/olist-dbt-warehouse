@@ -41,7 +41,7 @@ erDiagram
 | `dim_sellers` | **SCD Type 2** | one row per seller version (3,100) |
 | `dim_date` | Generated | one row per day, 2016–2018 |
 
-Full ERD: [`docs/erd.png`](docs/erd.png)
+Full ERD: [`docs/erd.png`](docs/erd.png), ![dbt lineage](docs/images/lineage.png)
 
 ## Design decisions
 - **Atomic grain (order item):** product and seller live at item level, so order-level metrics are a roll-up and nothing is lost.
@@ -51,7 +51,7 @@ Full ERD: [`docs/erd.png`](docs/erd.png)
 - **Degenerate dimension:** `order_id` and `order_status` stay on the fact.
 - **`review_score` is order-level:** averaged per order, never summed.
 
-![SCD2 point-in-time join](docs/images/scd2_point_in_time_join.png)
+![SCD2 seller history](docs/images/scd2_sellers.png)
 
 ## Data quality
 - **15.8 dbt tests:** `unique`, `not_null`, `relationships`, `accepted_values`, `accepted_range`
