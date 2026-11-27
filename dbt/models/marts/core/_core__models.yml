@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: "One row per item on an order. Grain: order_id + order_item_id."
+    columns:
+      - name: order_item_key
+        description: "Surrogate key: hash of order_id and order_item_id."
+        data_tests: [unique, not_null]
+      - name: order_id
+        description: "Olist order ID (degenerate dimension)."
+      - name: customer_key
+        description: "FK to dim_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: product_key
+        description: "FK to dim_products."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+      - name: seller_key
+        description: "FK to the dim_sellers version valid at purchase time (SCD2)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_key
+      - name: order_date_key
+        description: "FK to dim_date (purchase date, YYYYMMDD)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: order_status
+        description: "Order status at extract time."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered','shipped','canceled','unavailable',
+                         'invoiced','processing','created','approved']
+      - name: price
+        description: "Item price in BRL."
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: item_total
+        description: "price + freight_value."
+      - name: is_late
+        description: "True if delivered after the estimated date."
+      - name: review_score
+        description: "Average review score of the order (1-5). Order-level: average it, don't sum it."
+
+  - name: dim_customers
+    description: "One row per real customer (customer_unique_id). SCD Type 1."
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    description: "One row per product, category translated to English."
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+
+  - name: dim_sellers
+    description: "Seller history, SCD Type 2. One row per seller version."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['seller_id', 'valid_from']
+    columns:
+      - name: seller_key
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Calendar 2016-2018, one row per day."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
