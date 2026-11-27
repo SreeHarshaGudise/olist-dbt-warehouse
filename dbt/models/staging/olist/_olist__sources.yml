@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: olist
+    database: "{{ env_var('GCP_PROJECT') }}"
+    schema: raw
+    tables:
+      - name: customers
+      - name: orders
+      - name: order_items
+      - name: order_reviews
+      - name: products
+      - name: sellers
+      - name: category_translation
