@@ -1,0 +1,70 @@
+// Olist Data Warehouse - Star Schema
+// Grain: one row per order item
+
+Table fct_order_items {
+  order_item_key varchar [pk, note: 'hash(order_id, order_item_id)']
+  order_id varchar [note: 'degenerate dimension']
+  order_item_id int
+  customer_key varchar [ref: > dim_customers.customer_key]
+  product_key varchar [ref: > dim_products.product_key]
+  seller_key varchar [ref: > dim_sellers.seller_key, note: 'version valid at purchase time']
+  order_date_key int [ref: > dim_date.date_key]
+  order_status varchar
+  price numeric
+  freight_value numeric
+  item_total numeric [note: 'price + freight_value']
+  delivery_days int
+  is_late boolean
+  review_score numeric [note: 'order-level, average per order']
+
+  Note: 'Fact table. Grain: one row per order item.'
+}
+
+Table dim_customers {
+  customer_key varchar [pk, note: 'hash(customer_unique_id)']
+  customer_unique_id varchar [unique]
+  customer_city varchar
+  customer_state varchar
+  customer_zip_code_prefix varchar
+  first_order_at timestamp
+  lifetime_orders int
+
+  Note: 'SCD Type 1. One row per real customer.'
+}
+
+Table dim_products {
+  product_key varchar [pk, note: 'hash(product_id)']
+  product_id varchar [unique]
+  product_category varchar [note: 'English name']
+  product_photos_qty int
+  product_weight_g int
+
+  Note: 'One row per product.'
+}
+
+Table dim_sellers {
+  seller_key varchar [pk, note: 'hash(seller_id, valid_from)']
+  seller_id varchar
+  seller_city varchar
+  seller_state varchar
+  seller_zip_code_prefix varchar
+  valid_from timestamp
+  valid_to timestamp
+  is_current boolean
+
+  Note: 'SCD Type 2. One row per seller version.'
+}
+
+Table dim_date {
+  date_key int [pk, note: 'YYYYMMDD']
+  full_date date [unique]
+  year int
+  quarter int
+  month int
+  month_name varchar
+  year_month varchar
+  day_name varchar
+  is_weekend boolean
+
+  Note: 'Generated calendar, 2016-2018.'
+}
