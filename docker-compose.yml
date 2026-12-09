@@ -1,0 +1,22 @@
+services:
+  ai:
+    build:
+      context: .
+      dockerfile: docker/ai/Dockerfile
+    image: olist-ai:latest
+    env_file: .env
+    working_dir: /app
+    volumes:
+      - .:/app
+      - ${HOST_KEYFILE}:/secrets/gcp-key.json:ro
+
+  text2sql:
+    image: olist-ai:latest
+    profiles: ["app"]
+    env_file: .env
+    working_dir: /app
+    volumes:
+      - .:/app
+      - ${HOST_KEYFILE}:/secrets/gcp-key.json:ro
+    ports: ["8501:8501"]
+    command: streamlit run text2sql/app.py --server.address=0.0.0.0
