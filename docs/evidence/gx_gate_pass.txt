@@ -1,0 +1,17 @@
+Calculating Metrics:   0%|          | 0/35 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/35 [00:00<?, ?it/s]Calculating Metrics:   6%|▌         | 2/35 [00:00<00:00, 940.85it/s]Calculating Metrics:   6%|▌         | 2/35 [00:00<00:00, 741.04it/s]Calculating Metrics:   9%|▊         | 3/35 [00:00<00:00, 1056.85it/s]Calculating Metrics:   9%|▊         | 3/35 [00:00<00:00, 1000.71it/s]Calculating Metrics:  31%|███▏      | 11/35 [00:00<00:00, 835.81it/s]Calculating Metrics:  31%|███▏      | 11/35 [00:00<00:00, 822.37it/s]Calculating Metrics:  89%|████████▊ | 31/35 [00:00<00:00, 883.77it/s]Calculating Metrics:  89%|████████▊ | 31/35 [00:00<00:00, 879.44it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 918.91it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 914.90it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 913.16it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 910.69it/s]
+
+== review_insights: PASS
+  ok   expect_column_values_to_not_be_null summary_en
+  ok   expect_column_value_lengths_to_be_between summary_en
+  ok   expect_column_values_to_be_in_set llm_sentiment
+  ok   expect_column_values_to_be_in_set complaint_type
+  ok   expect_column_values_to_be_in_set language
+Calculating Metrics:   0%|          | 0/31 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/31 [00:00<?, ?it/s]Calculating Metrics:   6%|▋         | 2/31 [00:00<00:00, 2840.71it/s]Calculating Metrics:   6%|▋         | 2/31 [00:00<00:00, 2195.40it/s]Calculating Metrics:  10%|▉         | 3/31 [00:00<00:00, 2685.79it/s]Calculating Metrics:  10%|▉         | 3/31 [00:00<00:00, 2371.45it/s]Calculating Metrics:  35%|███▌      | 11/31 [00:00<00:00, 1816.72it/s]Calculating Metrics:  35%|███▌      | 11/31 [00:00<00:00, 1755.81it/s]Calculating Metrics: 100%|██████████| 31/31 [00:00<00:00, 2306.73it/s]Calculating Metrics: 100%|██████████| 31/31 [00:00<00:00, 2277.76it/s]Calculating Metrics: 100%|██████████| 31/31 [00:00<00:00, 2266.24it/s]Calculating Metrics: 100%|██████████| 31/31 [00:00<00:00, 2250.28it/s]
+
+== llm_eval_summary: PASS
+  ok   expect_column_values_to_be_between reviews_evaluated
+  ok   expect_column_values_to_be_between sentiment_agreement
+  ok   expect_column_values_to_be_between polar_sentiment_agreement
+  ok   expect_column_values_to_be_between late_complaint_precision
+
+Metrics: {'reviews_evaluated': 5050, 'sentiment_agreement': 0.833, 'polar_sentiment_agreement': 0.893, 'late_complaint_precision': 0.492, 'late_complaint_recall': 0.631, 'not_delivered_but_marked_delivered': 0.78}
