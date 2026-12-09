@@ -6,11 +6,20 @@ model-paths: ["models"]
 seed-paths: ["seeds"]
 test-paths: ["tests"]
 
+vars:
+  review_prompt_version: review_v2
+
 models:
   olist_dw:
     staging:
       +materialized: view
       +schema: staging
+      llm:
+        +tags: ["llm"]
     marts:
       +materialized: table
       +schema: marts
+      llm:
+        +tags: ["llm"]
+      gold:
+        +tags: ["gold"]

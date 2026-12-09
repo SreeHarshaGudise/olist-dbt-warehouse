@@ -14,7 +14,7 @@ from schemas import ReviewLabel
 PROJECT = os.environ["GCP_PROJECT"]
 LOCATION = os.environ.get("BQ_LOCATION", "US")
 TABLE = f"{PROJECT}.raw_llm.review_insights"
-PROMPT_VERSION = "review_v1"
+PROMPT_VERSION = "review_v2"
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text()
 PRICE_IN, PRICE_OUT = 0.25, 1.50  # USD per 1M tokens, gemini-3.1-flash-lite
 

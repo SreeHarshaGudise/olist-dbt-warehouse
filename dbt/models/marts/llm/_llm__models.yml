@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: fct_review_insights
+    description: "LLM-enriched review comments joined to real order outcomes. Grain: one row per review per order."
+    columns:
+      - name: review_key
+        data_tests: [unique, not_null]
+      - name: llm_sentiment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
+      - name: complaint_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['late_delivery', 'not_delivered', 'damaged_item', 'wrong_item',
+                         'product_quality', 'seller_communication', 'other', 'none']
+      - name: urgency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['low', 'medium', 'high']
